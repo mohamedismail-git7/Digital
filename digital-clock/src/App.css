@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+body, html, #root, .app {
+  margin: 0;
+  height: 100%;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.8s ease, color 0.8s ease;
+  position: relative;
+}
+
+.app.light {
+  background-color: #E5E5CB;
+  color: #3C2A21;
+}
+
+.app.dark {
+  background-color: #1A120B;
+  color: #E5E5CB;
+}
+
+.clock-container {
+  text-align: center;
+  padding: 50px 80px;
+  border-radius: 25px;
+  transition: all 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app.light .clock-container {
+  background-color: #F6EFD2;
+  box-shadow: 0 0 20px #E2DDB4, 0 0 40px #E2DDB4;
+}
+
+.app.dark .clock-container {
+  background-color: #3C2A21;
+  box-shadow: 0 0 20px #3C2A21, 0 0 40px #3C2A21;
+}
+
+.clock, .date {
+  font-size: 6rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  transition: color 0.8s ease, text-shadow 0.8s ease;
+}
+
+.date {
+  font-size: 2rem;
+  margin-top: 20px;
+}
+
+.greeting {
+  font-size: 2rem;
+  margin-top: 15px;
+  transition: color 0.8s ease, text-shadow 0.8s ease;
+}
+
+.app.light .clock, .app.light .date {
+  color: #3C2A21;
+  text-shadow: 0 0 5px #3C2A21;
+}
+
+.app.dark .clock, .app.dark .date {
+  color: #E5E5CB;
+  text-shadow: 0 0 10px #E5E5CB, 0 0 20px #E5E5CB;
+}
+
+.app.light .greeting {
+  color: #E43636;
+  text-shadow: 0 0 5px #E43636;
+}
+
+.app.dark .greeting {
+  color: #F6EFD2;
+  text-shadow: 0 0 5px #F6EFD2;
+}
+
+/* Overlay animation for “paint drop” effect */
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  transition: transform 0.8s ease, background-color 0.8s ease;
+  z-index: 10;
+}
+
+.overlay.active {
+  transform: translate(-50%, -50%) scale(10);
+  background-color: currentColor;
+  opacity: 0.1;
+}
+
+/* Toggle switch button centered */
+.toggle-switch {
+  margin-top: 40px;
+  width: 160px;
+  height: 50px;
+  border-radius: 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.8s ease;
+  user-select: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.toggle-switch .slider {
+  width: 140px;
+  height: 40px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.8s ease;
+  color: #fff;
+}
+
+.toggle-switch .slider.light {
+  background-color: #3C2A21;
+  color: #E5E5CB;
+}
+
+.toggle-switch .slider.dark {
+  background-color: #E5E5CB;
+  color: #1A120B;
+}
+
+.toggle-switch:hover .slider.light {
+  background-color: #E5E5CB;
+  color: #3C2A21;
+}
+
+.toggle-switch:hover .slider.dark {
+  background-color: #F6EFD2;
+  color: #1A120B;
+}
